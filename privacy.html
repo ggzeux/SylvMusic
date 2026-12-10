@@ -1,389 +1,132 @@
-
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101014">
-  <meta name="description" content="Privacy Policy for Sylv, the music app.">
-  <title>Privacy Policy — Sylv</title>
-
-  <style>
-    :root {
-      --night: #101014;
-      --plum: #2b1250;
-      --rose: #ff4f8b;
-      --lilac: #b9a6ff;
-      --paper: #f5f2ff;
-      --muted: #aaa4bd;
-      --card: rgba(255,255,255,.045);
-      --border: rgba(255,255,255,.09);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at top left, rgba(89,42,145,.24), transparent 55%),
-        radial-gradient(ellipse at bottom right, rgba(255,79,139,.09), transparent 50%),
-        var(--night);
-      color: var(--paper);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.75;
-    }
-
-    a {
-      color: var(--lilac);
-      text-decoration: none;
-    }
-
-    a:hover {
-      color: var(--rose);
-    }
-
-    .page {
-      width: min(900px, calc(100% - 36px));
-      margin: 0 auto;
-      padding: 40px 0 30px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      margin-bottom: 45px;
-    }
-
-    .logo img {
-      width: 100px;
-      height: auto;
-      object-fit: contain;
-    }
-
-    .hero {
-      margin-bottom: 32px;
-    }
-
-    .eyebrow {
-      color: var(--rose);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 8px 0 12px;
-      font-size: clamp(36px, 8vw, 58px);
-      line-height: 1.1;
-      letter-spacing: -2px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .updated {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .intro {
-      margin: 30px 0;
-      padding: 22px;
-      border: 1px solid rgba(185,166,255,.18);
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(43,18,80,.5), var(--card));
-    }
-
-    .content {
-      display: grid;
-      gap: 16px;
-    }
-
-    section {
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--card);
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 20px;
-      letter-spacing: -.4px;
-    }
-
-    h2 span {
-      color: var(--rose);
-      margin-right: 8px;
-    }
-
-    p {
-      margin: 0 0 12px;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    ul {
-      margin: 10px 0;
-      padding-left: 22px;
-    }
-
-    li {
-      margin: 5px 0;
-    }
-
-    .footer {
-      margin-top: 45px;
-      padding-top: 25px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-bottom: 15px;
-    }
-
-    .footer strong {
-      color: var(--paper);
-    }
-
-    @media (max-width: 600px) {
-      .page {
-        padding-top: 25px;
-      }
-
-      .logo {
-        margin-bottom: 32px;
-      }
-
-      section {
-        padding: 19px;
-      }
-
-      .intro {
-        padding: 19px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sylv – Music, without the noise</title>
+<meta name="description" content="Free, open-source YouTube Music client with synced lyrics, Automix and Replay. No ads, no tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <main class="page">
+<div class="aurora" aria-hidden="true"></div>
 
-    <a class="logo" href="index.html" aria-label="Sylv Home">
-      <img src="assets/logo.png" alt="Sylv">
-    </a>
+<header class="nav">
+  <a href="#top" class="logo">
+  <img src="assets/logo.png" alt="">
+</a>
+  <nav><a href="#how">How it works</a><a href="#faq">FAQ</a>
+  <a class="btn small" href="https://github.com/ggzeux/SylvMusic/releases/download/SylvMusic/Sylv_v1.0.8.apkc">GitHub</a></nav>
+</header>
+<nav class="footer-links" aria-label="Legal">
+  <a href="https://ggzeux.github.io/SylvMusic/terms.html">Terms</a>
+  <a href="https://ggzeux.github.io/SylvMusic/privacy.html">Privacy Policy</a>
+</nav>
 
-    <header class="hero">
-      <div class="eyebrow">Legal · Privacy</div>
-      <h1>Privacy Policy</h1>
-      <div class="subtitle">
-        Your music is yours. Your privacy matters.
-      </div>
-      <div class="updated">Effective Date: December 10, 2026</div>
-    </header>
-
-    <div class="intro">
-      <p>
-        This Privacy Policy explains how Sylv ("we", "our", or "the app")
-        handles information when you visit or use Sylv.
-      </p>
-      <p>
-        Sylv is a music listening interface designed to provide a clean,
-        personal music experience. We aim to collect as little personal
-        information as reasonably possible.
-      </p>
+<main id="top">
+  <section class="hero">
+    <h1>Music that feels<br><span class="rotator" id="rotator">ad-free</span></h1>
+    <p class="lead">A free, open-source YouTube Music client for Android, Windows, Linux and macOS. No ads, no tracking, no subscription.</p>
+    <div class="ctas">
+      <a class="btn" href="hhttps://github.com/ggzeux/SylvMusic/releases/download/SylvMusic/Sylv_v1.0.8.apk">Download for Android</a>
+      <a class="btn ghost" href="https://github.com/ggzeux/sylvmusic">Star on GitHub</a>
     </div>
 
-    <div class="content">
+    <div class="player" aria-label="Now playing">
+      <div class="art">
+  <img src="assets/heatwave.jpg" alt="Heatwave cover">
 
-      <section>
-        <h2><span>01.</span> Information We Collect</h2>
-        <p>
-          Sylv does not require you to create an account to use its basic
-          music browsing and playback features.
-        </p>
-        <p>
-          Depending on how you use the app and the services it connects to,
-          certain information may be processed by your browser or third-party
-          services.
-        </p>
-        <p>
-          We do not intentionally collect sensitive personal information
-          through the app.
-        </p>
-      </section>
+  <div class="art-overlay">
+    <strong>Heatwave</strong>
+    <span>Yot Club</span>
+  </div>
+</div>
+      <div class="meta"><strong>Heatwave</strong><span>Yot Club</span></div>
+      <button class="play" id="play" aria-label="Play">▶</button>
+      <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+      <ul class="lyrics" id="lyrics">
+  <li data-t="1">I•••</li>
+  <li data-t="44">It's a lesson,you blessed him</li>
+  <li data-t="48">You heard it all the time</li>
+  <li data-t="52">Feel the heat from the pressure</li>
+  <li data-t="56">It's starting to unwind</li>
+</ul>
+      <audio id="audio" src="assets/Yot Club - Heatwave.m4a" preload="metadata"></audio>
+    </div>
+  </section>
 
-      <section>
-        <h2><span>02.</span> Information Stored on Your Device</h2>
-        <p>
-          Sylv may use browser storage, such as local storage, to remember
-          certain preferences and improve your experience.
-        </p>
-        <p>This may include items such as:</p>
-        <ul>
-          <li>Your app preferences and settings</li>
-          <li>Playback or interface preferences</li>
-          <li>Recently played items or locally maintained listening data</li>
-          <li>Other information needed for app functionality</li>
-        </ul>
-        <p>
-          This information may remain on your device until you clear your
-          browser storage or uninstall the app.
-        </p>
-      </section>
+  <section class="strip" aria-label="Works with">
+    <div class="track">
+      <span>YouTube Music</span><span>Spotify</span><span>Discord</span><span>Last.fm</span><span>ListenBrainz</span><span>Google Cast</span><span>Android Auto</span>
+      <span>YouTube Music</span><span>Spotify</span><span>Discord</span><span>Last.fm</span><span>ListenBrainz</span><span>Google Cast</span><span>Android Auto</span>
+    </div>
+  </section>
 
-      <section>
-        <h2><span>03.</span> Third-Party Services</h2>
-        <p>
-          Sylv may use or connect to third-party services, including YouTube
-          and YouTube-related services, to provide music search, playback,
-          artwork, metadata, or other functionality.
-        </p>
-        <p>
-          These services may collect information according to their own
-          privacy policies and terms.
-        </p>
-        <p>
-          Sylv does not control the privacy practices of third-party
-          providers. We recommend reviewing their policies before using
-          their services.
-        </p>
-        <p>
-          YouTube Privacy Policy:
-          <a href="https://policies.google.com/privacy" target="_blank"
-             rel="noopener noreferrer">
-            https://policies.google.com/privacy
-          </a>
-        </p>
-      </section>
+  <section id="how" class="how">
+    <h2>Start listening in a minute</h2>
+    <ol>
+      <li><b>Download</b><p>Grab the latest APK or desktop build from GitHub Releases.</p></li>
+      <li><b>Sign in, or don't</b><p>Use your Google account for your library, or browse without one.</p></li>
+      <li><b>Press play</b><p>Synced lyrics, Automix and offline downloads are ready out of the box.</p></li>
+    </ol>
+  </section>
 
-      <section>
-        <h2><span>04.</span> Music and Media</h2>
-        <p>
-          Sylv is a music interface and does not claim ownership of music,
-          videos, artwork, or other media supplied by third-party platforms.
-        </p>
-        <p>
-          Media playback and related content may be provided through
-          YouTube or other external services. Such providers may process
-          information associated with playback.
-        </p>
-      </section>
+  <section class="replay">
+    <h2>Your year, dealt as cards</h2>
+    <p class="lead">Replay counts every minute, song, artist and album, on your phone only.</p>
+    <div class="cards">
+      <article class="card c1">
+  <img src="assets/minutes.jpg" alt="">
+  <div class="card-content">
+    <small>Minutes listened</small>
+    <b>48,326</b>
+  </div>
+</article>
+      <article class="card c2">
+  <img src="assets/Heatwave.jpg" alt="">
+  <div class="card-content">
+    <small>Top Song</small>
+    <b>Heatwave</b>
+  </div>
+</article>
+      <article class="card c3">
+  <img src="assets/ryan.jpg" alt="">
+  <div class="card-content">
+    <small>Top Artist</small>
+    <b>Yot Club</b>
+  </div>
+</article>
+      <article class="card c1">
+  <img src="assets/tool2.jpg" alt="">
+  <div class="card-content">
+    <small>Minutes listened this year</small>
+    <b>98,241</b>
+  </div>
+</article>
+  </section>
 
-      <section>
-        <h2><span>05.</span> Cookies and Tracking</h2>
-        <p>
-          Sylv itself is not intended to use advertising cookies or
-          cross-site tracking to build personal advertising profiles.
-        </p>
-        <p>
-          However, third-party services integrated into or accessed through
-          Sylv may use cookies, similar technologies, or other tracking
-          mechanisms under their own policies.
-        </p>
-      </section>
+  <section id="faq" class="faq">
+    <h2>Questions</h2>
+    <details><summary>Is Sylv free?</summary><p>Yes. It’s open source under GPLv3, with no ads or paid tiers.</p></details>
+    <details><summary>Is it on iPhone?</summary><p>Not officially. Builds are available for Android, Android TV, Windows, Linux and macOS.</p></details>
+    <details><summary>Where does the music come from?</summary><p>Sylv streams from YouTube Music. It doesn’t host or store any music itself.</p></details>
+  </section>
 
-      <section>
-        <h2><span>06.</span> Analytics</h2>
-        <p>
-          Sylv does not intentionally collect personal analytics data
-          directly through the app unless a future version clearly
-          introduces such functionality.
-        </p>
-        <p>
-          Hosting providers or external services may independently generate
-          technical logs, such as request information, for security,
-          reliability, or operational purposes.
-        </p>
-      </section>
+  <section class="final">
+    <h2>Turn the noise off.</h2>
+    <a class="btn" href="https://github.com/ggzeux/SylvMusic/releases/download/SylvMusic/Sylv_v1.0.8.apk">Download Sylv</a>
+  </section>
+</main>
 
-      <section>
-        <h2><span>07.</span> How We Use Information</h2>
-        <p>
-          Information processed by Sylv or stored locally may be used to:
-        </p>
-        <ul>
-          <li>Provide core app functionality</li>
-          <li>Remember your preferences</li>
-          <li>Maintain playback and interface features</li>
-          <li>Improve reliability and usability</li>
-          <li>Protect the app against misuse or technical issues</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2><span>08.</span> Sharing of Information</h2>
-        <p>
-          Sylv does not sell your personal information.
-        </p>
-        <p>
-          Information may be processed by third-party providers when
-          necessary to deliver features you choose to use, such as media
-          playback or content retrieval.
-        </p>
-        <p>
-          We do not intentionally share personal information with data
-          brokers or advertisers for targeted advertising.
-        </p>
-      </section>
-
-      <section>
-        <h2><span>09.</span> Data Security</h2>
-        <p>
-          We aim to keep Sylv simple and minimize the information it
-          handles. However, no website, application, browser, or internet
-          transmission can be guaranteed to be completely secure.
-        </p>
-        <p>
-          You are responsible for maintaining the security of your device
-          and browser.
-        </p>
-      </section>
-
-      <section>
-        <h2><span>10.</span> Children's Privacy</h2>
-        <p>
-          Sylv is not designed to knowingly collect personal information
-          from children.
-        </p>
-        <p>
-          If you believe personal information has been collected through
-          Sylv inappropriately, please contact us so the issue can be
-          reviewed.
-        </p>
-      </section>
-
-      <section>
-        <h2><span>11.</span> Your Choices and Rights</h2>
-        <p>
-          Depending on your location and applicable law, you may have
+<footer>
+  <p>Sylv isn’t affiliated with YouTube or Google.</p>
+  <p><a href="https://github.com/ggzeux/Sylvmusic">GitHub</a> <a href="hhttps://github.com/ggzeux/SylvMusic/releases/download/SylvMusic/Sylv_v1.0.8.apk">Releases</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
+epending on your location and applicable law, you may have
           rights concerning personal information, including rights to
           access, correct, delete, or restrict certain processing.
         </p>
