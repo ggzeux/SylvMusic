@@ -1,28 +1,41 @@
-const tracks=[
- {title:'Parabol',artist:'TOOL',cover:'assets/tool-parabol.jpg',alt:'Tool album artwork',language:'ENGLISH',lyrics:null},
- {title:'Parabola',artist:'TOOL',cover:'assets/tool-parabol.jpg',alt:'Tool album artwork',language:'ENGLISH',lyrics:null},
- {title:'Roots Bloody Roots',artist:'Sepultura',cover:'assets/sepultura-roots.jpg',alt:'Sepultura Roots artwork',language:'ENGLISH',lyrics:null},
- {title:'Chaya',artist:'Highway',cover:'assets/highway-chaya.jpg',alt:'Chaya artwork',language:'বাংলা',lyrics:null}
-];
-let current=0;
-function renderLyrics(track){
- const box=document.querySelector('#lyrics');
- document.querySelector('#lyric-language').textContent=track.language;
- box.classList.toggle('bengali',track.title==='Chaya');
- if(track.lyrics && track.lyrics.length){box.innerHTML=track.lyrics.map((line,i)=>`<p class="${i===0?'active':''}">${line}</p>`).join('');}
- else if(track.title==='Chaya'){box.innerHTML='<p class="lyric-placeholder">চায়া — বাংলা লিরিক্স এখানে দেখানো হবে</p><p class="lyric-placeholder">লিরিক্স যোগ করার পর এখানে লাইন ধরে দেখা যাবে।</p>';}
- else {box.innerHTML='<p class="lyric-placeholder">Lyrics will appear here once added.</p><p class="lyric-placeholder">Line-by-line lyric display is ready.</p>';}
+// Rotating hero word
+const words = ["ad-free", "lossless", "in sync", "yours"];
+const rot = document.getElementById("rotator");
+let w = 0;
+setInterval(() => {
+  rot.classList.add("out");
+  setTimeout(() => { w = (w + 1) % words.length; rot.textContent = words[w]; rot.classList.remove("out"); }, 350);
+}, 2400);
+
+// Player: play/pause, progress bar, lyrics synced to the song
+const audio = document.getElementById("audio");
+const btn = document.getElementById("play");
+const bar = document.getElementById("bar");
+const fill = document.getElementById("fill");
+const lines = [...document.querySelectorAll("#lyrics li")];
+
+const highlight = (t) => {
+  let cur = 0;
+  lines.forEach((li, i) => { if (t >= +li.dataset.t) cur = i; });
+  lines.forEach((li, i) => li.classList.toggle("on", i === cur));
+};
+highlight(0);
+
+btn.addEventListener("click", () => {
+  audio.paused ? audio.play().catch(() => alertMissing()) : audio.pause();
+});
+audio.addEventListener("play", () => { btn.textContent = "❚❚"; btn.setAttribute("aria-label", "Pause"); });
+audio.addEventListener("pause", () => { btn.textContent = "▶"; btn.setAttribute("aria-label", "Play"); });
+audio.addEventListener("timeupdate", () => {
+  fill.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+  highlight(audio.currentTime);
+});
+// Tap the bar or a lyric line to jump there
+bar.addEventListener("click", (e) => {
+  if (audio.duration) audio.currentTime = (e.offsetX / bar.clientWidth) * audio.duration;
+});
+lines.forEach((li) => li.addEventListener("click", () => { audio.currentTime = +li.dataset.t; audio.play(); }));
+
+function alertMissing() {
+  document.querySelector(".meta span").textContent = "Add assets/song.mp3 to play";
 }
-function choose(i){
- current=(i+tracks.length)%tracks.length; const track=tracks[current];
- document.querySelector('#song').textContent=track.title; document.querySelector('#artist').textContent=track.artist;
- document.querySelector('#counter').textContent=`0${current+1} / 04`;
- const cover=document.querySelector('#cover'); cover.src=track.cover; cover.alt=track.alt;
- document.querySelectorAll('.track').forEach((r,n)=>r.classList.toggle('active',n===current)); renderLyrics(track);
-}
-document.querySelectorAll('.track').forEach(r=>r.addEventListener('click',()=>choose(Number(r.dataset.i))));
-document.querySelector('#prev').addEventListener('click',()=>choose(current-1));
-document.querySelector('#next').addEventListener('click',()=>choose(current+1));
-document.querySelector('#play').addEventListener('click',()=>document.querySelector('#status').textContent='Demo controls only · audio playback is not connected');
-document.querySelector('#menu').addEventListener('click',()=>document.querySelector('#nav').classList.toggle('open'));
-document.querySelector('#year').textContent=new Date().getFullYear(); choose(0);
