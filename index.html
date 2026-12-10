@@ -1,25 +1,128 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09090d"><meta name="description" content="Sylv — music, without the clutter.">
-<title>Sylv — Music, without the clutter.</title><link rel="stylesheet" href="style.css"></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sylv – Music, without the noise</title>
+<meta name="description" content="Free, open-source YouTube Music client with synced lyrics, Automix and Replay. No ads, no tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<div class="ambient a1"></div><div class="ambient a2"></div>
-<header class="header"><a class="logo" href="./">SYLV</a><nav id="nav"><a href="#preview">Preview</a><a href="#features">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><a class="pill" href="#download">Get Sylv ↗</a><button id="menu" aria-label="Toggle menu">☰</button></header>
-<main>
-<section class="hero wrap"><div class="hero-copy"><p class="eyebrow">✦ &nbsp; YOUR MUSIC, YOUR SPACE</p><h1>Music, without<br>the <em>clutter.</em></h1><p class="muted lead">A clean, expressive music experience built around the way you listen.</p><div class="actions"><a class="button" href="#download">Download Sylv ↗</a><a class="quiet" href="#preview">Explore the experience ↓</a></div><small class="muted">A music player made to feel like yours.</small></div>
-<div class="showcase" id="preview"><div class="glow"></div><div class="player"><div class="topline"><span>NOW PLAYING</span><span class="bars">▂ ▅ ▃ ▆ ▂</span></div><div class="art" id="artwork"><img id="cover" src="assets/tool-parabol.jpg" alt="Parabol and Parabola artwork"></div><div class="trackmeta"><div><h2 id="song">Parabol</h2><p id="artist">TOOL</p></div><small id="counter">01 / 04</small></div><div class="lyrics-wrap"><div class="lyrics-heading"><span>LYRICS</span><span id="lyric-language">ENGLISH</span></div><div class="lyrics" id="lyrics" aria-live="polite"><p class="lyric-placeholder">Lyrics preview will appear here.</p></div></div><div class="progress"><i></i></div><div class="controls"><button id="prev">‹</button><button class="play" id="play">Ⅱ</button><button id="next">›</button></div><small class="status" id="status">Website preview · audio and lyric sync not connected</small></div><span class="float f1">A MORE PERSONAL PLAYER</span><span class="float f2">MADE FOR LISTENING</span></div></section>
-<section class="strip wrap"><b>LESS DISTRACTION. MORE CONNECTION.</b><span>Thoughtful details for the moments that matter.</span></section>
-<section class="section wrap" id="features"><div class="heading"><p class="eyebrow">THE EXPERIENCE</p><h2>Everything in its<br><em>right place.</em></h2><p class="muted">A first look at what makes Sylv feel different. We'll replace these placeholders with confirmed app features and real screenshots.</p></div><div class="cards">
-<article class="card"><div class="visual v1">01</div><p class="eyebrow">LISTEN</p><h3>Your music, uninterrupted.</h3><p class="muted">A focused player experience with the details kept where you need them.</p></article>
-<article class="card"><div class="visual v2">02</div><p class="eyebrow">DISCOVER</p><h3>Find your next repeat.</h3><p class="muted">A space for the music you keep coming back to.</p></article>
-<article class="card"><div class="visual v3">03</div><p class="eyebrow">PERSONAL</p><h3>Make it feel like yours.</h3><p class="muted">We'll showcase Sylv's real customisation and player details here.</p></article>
-</div></section>
-<section class="section wrap"><div class="heading"><p class="eyebrow">ON REPEAT</p><h2>Sounds that<br><em>feel like Sylv.</em></h2><p class="muted">The tracks selected for the website showcase.</p></div><div class="tracklist" id="tracklist">
-<button class="track active" data-i="0"><span>01</span><b>Parabol <small>TOOL</small></b><label>MAIN FEATURE</label><span>↗</span></button>
-<button class="track" data-i="1"><span>02</span><b>Parabola <small>TOOL</small></b><label>CONTINUATION</label><span>↗</span></button>
-<button class="track" data-i="2"><span>03</span><b>Roots Bloody Roots <small>Sepultura</small></b><label>FEATURED TRACK</label><span>↗</span></button>
-<button class="track" data-i="3"><span>04</span><b>Chaya <small>Highway</small></b><label>FEATURED TRACK</label><span>↗</span></button></div><small class="muted">Choose a track to change its artwork and lyric panel. Audio playback and timed lyric sync are not connected yet.</small></section>
-<section class="wrap download" id="download"><p class="eyebrow">READY WHEN YOU ARE</p><h2>Make room for<br><em>your music.</em></h2><p class="muted">Get Sylv and make listening feel a little more like yours.</p><a class="button" href="https://github.com/ggzeux/SylvMusic/releases/download/SylvMusic/Sylv_v1.0.8.apk" target="_blank" rel="noopener">Get the latest release ↗</a></section>
-</main><footer class="wrap footer"><div class="footbrand"><a class="logo" href="./">SYLV</a><span class="muted">Music, without the clutter.</span></div><div class="footlinks"><span>© <span id="year"></span> Sylv</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="https://github.com/ggzeux/SylvMusic">GitHub ↗</a></div></footer>
-<script src="script.js"></script></body></html>
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#top" class="logo">
+  <img src="assets/logo.png" alt="">
+</a>
+  <nav><a href="#how">How it works</a><a href="#faq">FAQ</a>
+  <a class="btn small" href="https://github.com/ggzeux/SylvMusic/releases/download/SylvMusic/Sylv_v1.0.8.apkc">GitHub</a></nav>
+</header>
+<nav class="footer-links" aria-label="Legal">
+  <a href="https://ggzeux.github.io/SylvMusic/terms.html">Terms</a>
+  <a href="https://ggzeux.github.io/SylvMusic/privacy.html">Privacy Policy</a>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <h1>Music that feels<br><span class="rotator" id="rotator">ad-free</span></h1>
+    <p class="lead">A free, open-source YouTube Music client for Android, Windows, Linux and macOS. No ads, no tracking, no subscription.</p>
+    <div class="ctas">
+      <a class="btn" href="hhttps://github.com/ggzeux/SylvMusic/releases/download/SylvMusic/Sylv_v1.0.8.apk">Download for Android</a>
+      <a class="btn ghost" href="https://github.com/ggzeux/sylvmusic">Star on GitHub</a>
+    </div>
+
+    <div class="player" aria-label="Now playing">
+      <div class="art">
+  <img src="assets/heatwave.jpg" alt="Heatwave cover">
+
+  <div class="art-overlay">
+    <strong>Heatwave</strong>
+    <span>Yot Club</span>
+  </div>
+</div>
+      <div class="meta"><strong>Heatwave</strong><span>Yot Club</span></div>
+      <button class="play" id="play" aria-label="Play">▶</button>
+      <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+      <ul class="lyrics" id="lyrics">
+  <li data-t="1">I•••</li>
+  <li data-t="44">It's a lesson,you blessed him</li>
+  <li data-t="48">You heard it all the time</li>
+  <li data-t="52">Feel the heat from the pressure</li>
+  <li data-t="56">It's starting to unwind</li>
+</ul>
+      <audio id="audio" src="assets/Yot Club - Heatwave.m4a" preload="metadata"></audio>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Works with">
+    <div class="track">
+      <span>YouTube Music</span><span>Spotify</span><span>Discord</span><span>Last.fm</span><span>ListenBrainz</span><span>Google Cast</span><span>Android Auto</span>
+      <span>YouTube Music</span><span>Spotify</span><span>Discord</span><span>Last.fm</span><span>ListenBrainz</span><span>Google Cast</span><span>Android Auto</span>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>Start listening in a minute</h2>
+    <ol>
+      <li><b>Download</b><p>Grab the latest APK or desktop build from GitHub Releases.</p></li>
+      <li><b>Sign in, or don't</b><p>Use your Google account for your library, or browse without one.</p></li>
+      <li><b>Press play</b><p>Synced lyrics, Automix and offline downloads are ready out of the box.</p></li>
+    </ol>
+  </section>
+
+  <section class="replay">
+    <h2>Your year, dealt as cards</h2>
+    <p class="lead">Replay counts every minute, song, artist and album, on your phone only.</p>
+    <div class="cards">
+      <article class="card c1">
+  <img src="assets/minutes.jpg" alt="">
+  <div class="card-content">
+    <small>Minutes listened</small>
+    <b>48,326</b>
+  </div>
+</article>
+      <article class="card c2">
+  <img src="assets/Heatwave.jpg" alt="">
+  <div class="card-content">
+    <small>Top Song</small>
+    <b>Heatwave</b>
+  </div>
+</article>
+      <article class="card c3">
+  <img src="assets/ryan.jpg" alt="">
+  <div class="card-content">
+    <small>Top Artist</small>
+    <b>Yot Club</b>
+  </div>
+</article>
+      <article class="card c1">
+  <img src="assets/tool2.jpg" alt="">
+  <div class="card-content">
+    <small>Minutes listened this year</small>
+    <b>98,241</b>
+  </div>
+</article>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Questions</h2>
+    <details><summary>Is Sylv free?</summary><p>Yes. It’s open source under GPLv3, with no ads or paid tiers.</p></details>
+    <details><summary>Is it on iPhone?</summary><p>Not officially. Builds are available for Android, Android TV, Windows, Linux and macOS.</p></details>
+    <details><summary>Where does the music come from?</summary><p>Sylv streams from YouTube Music. It doesn’t host or store any music itself.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>Turn the noise off.</h2>
+    <a class="btn" href="https://github.com/ggzeux/SylvMusic/releases/download/SylvMusic/Sylv_v1.0.8.apk">Download Sylv</a>
+  </section>
+</main>
+
+<footer>
+  <p>Sylv isn’t affiliated with YouTube or Google.</p>
+  <p><a href="https://github.com/ggzeux/Sylvmusic">GitHub</a> <a href="hhttps://github.com/ggzeux/SylvMusic/releases/download/SylvMusic/Sylv_v1.0.8.apk">Releases</a></p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
